@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: reyted-postgres
+    environment:
+      POSTGRES_USER: reyted
+      POSTGRES_PASSWORD: reyted
+      POSTGRES_DB: reyted
+    ports:
+      - "54329:5432"
+    volumes:
+      - reyted-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reyted -d reyted"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  reyted-pgdata:

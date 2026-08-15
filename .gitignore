@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Next.js (arrives with apps/web, build-order step 11)
+.next/
+next-env.d.ts
+
+# Secrets. .env.example is committed and is the documented list of variables.
+.env
+.env.*
+!.env.example
+
+# Test and tooling artifacts
+coverage/
+.nyc_output/
+.vitest/
+.eslintcache
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Machine-local Claude Code settings. .claude/settings.json, if the project
+# ever gains one, is shared and must stay tracked.
+.claude/settings.local.json
+
+# Deliberately NOT ignored, all of it is the contract every client builds against:
+#   CLAUDE.md         vocabulary, invariants, conventions
+#   docs/SPEC.md      product and technical specification
+#   docs/API.md       endpoint reference
+#   db/schema.sql     generated, but committed so schema changes show up in review
+#   pnpm-lock.yaml    reproducible installs

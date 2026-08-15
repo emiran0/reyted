@@ -1,0 +1,26 @@
+{
+  "name": "reyted",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "dev": "pnpm --filter @reyted/api dev",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @reyted/api migrate",
+    "db:reset": "pnpm --filter @reyted/api db:reset",
+    "db:seed": "pnpm --filter @reyted/api seed",
+    "db:dump-schema": "./scripts/dump-schema.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
